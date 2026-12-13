@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import styles from '@/styles/ThemeToggle.module.css';
 
 type Theme = 'light' | 'dark';
+
+const THEME_EVENT = 'themechange';
 
 function currentTheme(): Theme {
   const set = document.documentElement.getAttribute('data-theme');
@@ -9,18 +11,25 @@ function currentTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+// The theme lives on <html data-theme> (set before paint in _document.tsx).
+// Re-read it when the OS setting changes or when this switch flips it.
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', onChange);
+  window.addEventListener(THEME_EVENT, onChange);
+  return () => {
+    media.removeEventListener('change', onChange);
+    window.removeEventListener(THEME_EVENT, onChange);
+  };
+}
+
+// On the server (static export) the theme is unknown until hydration.
+const serverSnapshot = () => null;
+
 // A two-position panel switch. The first click stores the choice;
 // until then the site follows the operating system.
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    setTheme(currentTheme());
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => setTheme(currentTheme());
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
+  const theme = useSyncExternalStore<Theme | null>(subscribe, currentTheme, serverSnapshot);
 
   function flip() {
     const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -30,7 +39,7 @@ export default function ThemeToggle() {
     } catch {
       // Private mode: the choice just won't persist.
     }
-    setTheme(next);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   const isDark = theme === 'dark';

@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import Layout from '@/components/layout';
+import { fontVariables } from '@/utils/fonts';
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -16,9 +17,11 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta property="og:url" content="https://www.andrewdurrant.com/" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <div className={fontVariables}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </div>
     </>
   );
 }

@@ -5,12 +5,6 @@
   which sets data-theme on <html> (see _document.tsx and themeToggle.tsx).
 */
 
-:root {
-  --font-label: 'Barlow Condensed';
-  --font-body: 'IBM Plex Sans';
-  --font-mono: 'Space Mono';
-}
-
 :root,
 [data-theme='light'] {
   --panel: #f3e9d2;
