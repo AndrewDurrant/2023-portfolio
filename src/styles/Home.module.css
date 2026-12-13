@@ -1,82 +1,246 @@
-.siteLayoutContainer {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  height: auto;
-}
-@media (min-width: 900px) {
-  .siteLayoutContainer {
-    height: 100vh;
-  }
+/* Page intro: a big screen-printed headline. */
+.intro {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-.welcome {
-  width: 100%;
-  height: 100%;
-  padding: 0 6rem;
-  display: grid;
-  place-content: center;
-  color: var(--font-dark);
-  background: linear-gradient(0deg, rgba(247, 248, 242,0.55) 66%, rgba(247, 248, 242,0.65) 100%), url('../assets/desert-landing.jpg');
-  background-size: 100%;
-  background-repeat: no-repeat;
-  background-position: center;
+.kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
 }
 
-.cardsContainer {
-  height: 100%;
-  min-height:fit-content;
-  padding: 0.5rem;
+.headline {
+  margin-top: 0.5rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  letter-spacing: 0.02em;
+  max-width: 18ch;
+}
+
+.lede {
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--ink-muted);
+}
+
+/* Modules: each card is a synth module in a rack. */
+.rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.module {
+  --cap: var(--orange-cap);
+  position: relative;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2rem) 2rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel-raised);
+  box-shadow: var(--shadow);
+  transition: background-color 200ms ease;
+}
+
+.module:nth-child(3n + 2) {
+  --cap: var(--teal);
+}
+
+.module:nth-child(3n + 3) {
+  --cap: var(--mustard);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Panel screws in the corners. */
+.module::before,
+.module::after {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--panel-raised), var(--ink-muted));
+  box-shadow: inset 0 0 0 1px var(--rule);
+  opacity: 0.6;
+}
+
+.module::before {
+  left: 0.6rem;
+}
+
+.module::after {
+  right: 0.6rem;
+}
+
+/* Module name: a knob cap and a label, ruled off underneath. */
+.moduleHead {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: scroll;
-  -webkit-overflow-scrolling: touch;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
 }
+
+.moduleHead::before {
+  content: '';
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: conic-gradient(from -40deg, var(--ink) 0 8%, var(--cap) 8% 100%);
+  box-shadow: 0 0 0 2px var(--ink), 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.moduleHead h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.module h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--orange);
+}
+
+/* Lists: plain bullets drawn as small LEDs. */
+.points {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.2rem;
+  max-width: 68ch;
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--cap);
+}
+
+@media (min-width: 760px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+
+p + .points {
+  margin-top: 1rem;
+}
+
+/* Skills as keycaps. */
+.keys {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: 0 2px 0 var(--rule);
+  font-family: var(--font-label), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.keys svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.stack {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Airin: the desktop viewer with the phone viewer beside it on wide screens. */
+.viewerRow {
+  display: grid;
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+/* Columns sized so the desktop screen (1.89:1) and the phone (0.46:1)
+   come out the same height, so the two screens and their controls line up. */
 @media (min-width: 900px) {
-  .cardsContainer {
-    flex-direction: row;
+  .viewerRow {
+    grid-template-columns: minmax(0, 4.1fr) minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
-.cardDark {
-  margin: 0.5rem;
-  padding: 2rem;
-  background: var(--primary-dark);
-  color: var(--secondary-light);
-  min-width: 45%;
-  min-height: 60vh;
-  border-radius: 25px;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  overflow-y: scroll;
-  -webkit-overflow-scrolling: touch;
-}
-.cardDark::-webkit-scrollbar {
-  display: none;
+/* Screenshots sit in a bezel like a display. */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 
-@media (min-width: 900px) {
-  .cardDark {
-    min-width: 45%;
-  }
-  .desktopImages {
-    width: 400px;
-    height: auto;
-  }
-}
-@media (min-width: 1200px) {
-  .cardDark {
-    min-width: 45%;
-  }
-  .desktopImages {
-    width: 500px;
-    height: auto;
-  }
+.phones {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
 }
 
-.desktopImages {
-  margin: 1.5rem 0;
+.screen {
+  margin: 0;
 }
 
-.mobileImages {
-  margin: 1.5rem;
+.screen img,
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 6px solid var(--ink);
+  background: var(--ink);
+}
+
+.screen figcaption {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.video {
+  margin-top: 1rem;
+}
+
+.textLink {
+  color: var(--orange);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }

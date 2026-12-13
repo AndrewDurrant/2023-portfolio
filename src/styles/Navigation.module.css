@@ -1,22 +1,49 @@
 .navigation {
-  width: 100%;
-  padding: .5rem;
   display: flex;
-  justify-content: space-around;
-  background: var(--secondary-light);
-  box-shadow:0px -1px  3px rgba(31, 73, 125, 0.8),0px 1px  3px  rgba(31, 73, 125, 0.8);
-  -moz-box-shadow:0px -1px  3px rgba(31, 73, 125, 0.8),0px 1px  3px  rgba(31, 73, 125, 0.8);
-  -webkit-box-shadow:0px -1px  3px rgba(31, 73, 125, 0.8),0px 1px  3px  rgba(31, 73, 125, 0.8);
-  -o-box-shadow:0px -1px  3px rgba(31, 73, 125, 0.8),0px 1px  3px  rgba(31, 73, 125, 0.8);
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.navigation a {
-  font-size: clamp(1rem, 0.8846rem + 0.4923vw, 1.5rem); 
-  border-bottom: 2px solid transparent;
+/* Square-cornered panel buttons with a status LED. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel-raised);
+  box-shadow: 0 2px 0 var(--rule);
+  font-family: var(--font-label), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 200ms ease;
 }
 
-.active, .navigation a:hover {
-  color: var(--secondary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--panel-sunken);
+  }
 }
 
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--rule);
+}
 
+.led {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--led-off);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.button[aria-current='page'] .led {
+  background: var(--led-on);
+  box-shadow: 0 0 6px 1px var(--led-on), inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+}

@@ -1,16 +1,26 @@
-import Navigation from './navigation'
-import Title from './title'
-import styles from '@/styles/Home.module.css';
+import type { ReactNode } from 'react';
+import Navigation from './navigation';
+import Title from './title';
+import ThemeToggle from './themeToggle';
+import styles from '@/styles/Layout.module.css';
 
-//TODO: Need to type children.
-export default function Layout({ children }: any) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <div className={styles.siteLayoutContainer}>
-        <Title/>
-        <Navigation />
-        {children}
+    <div className={styles.chassis}>
+      <div className={styles.panel}>
+        <header className={styles.header}>
+          <Title />
+          <div className={styles.controls}>
+            <Navigation />
+            <ThemeToggle />
+          </div>
+        </header>
+        <main className={styles.main}>{children}</main>
+        <footer className={styles.footer}>
+          <span>Andrew Durrant</span>
+          <span>andrewdurrant.com</span>
+        </footer>
       </div>
-    </>
-  )
+    </div>
+  );
 }

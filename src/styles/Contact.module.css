@@ -1,33 +1,59 @@
-.contactContainer {
-  min-width: 45%;
-  padding: 1rem;
-  margin: 0.5rem;
-  background: var(--primary-dark);
-  color: var(--primary-light);
-  border-radius: 25px;
+.patchbay {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel-raised);
+  box-shadow: var(--shadow);
 }
 
-@media (min-width: 600px) {
-  .contactContainer {
-    padding: 2rem;
-  }
-}
-
-.contactHeader {
-  margin: 3rem 0 5rem;
-  text-align: center;
-}
-
-.contactListContainer {
-  width: 100%;
-  min-height: fit-content;
+.jack {
   display: flex;
-  justify-content:space-around;
-  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 150ms ease;
 }
 
-@media (min-width: 600px) {
-  .contactListContainer {
-    padding: 5rem;
+@media (hover: hover) and (pointer: fine) {
+  .jack:hover {
+    background: var(--panel-sunken);
   }
+  .jack:hover .socket {
+    box-shadow: 0 0 0 4px var(--orange-cap), inset 0 3px 6px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.label {
+  font-family: var(--font-label), sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* A quarter-inch jack: dark socket ringed by a nut. */
+.socket {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0c0b09 0 48%, #3b3731 52% 60%, #8d867a 64% 100%);
+  box-shadow: 0 0 0 4px var(--ink), inset 0 3px 6px rgba(0, 0, 0, 0.6);
+  color: #ede3cc;
+  font-size: 1.35rem;
+  transition: box-shadow 150ms ease;
+}
+
+.handle {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
 }

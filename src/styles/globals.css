@@ -1,24 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
+/*
+  Theme: a 70s analog synth. Cream (or black) front panel, walnut end cheeks,
+  black knobs with orange, teal and mustard caps, screen-printed labels.
+  Light is the default; dark follows the OS until the visitor flips the switch,
+  which sets data-theme on <html> (see _document.tsx and themeToggle.tsx).
+*/
+
 :root {
-  --font-space: 'Space Mono';
-  --font-lato: 'Lato', sans-serif;
-  --background: #283618;
-  --font-color: #171B0D;
-  --primary-dark: #375C8A;
-  --primary-light: #CEDFF3;
-  --secondary-dark: #DDA15E;
-  --secondary-light: #F7F8F2;
+  --font-label: 'Barlow Condensed';
+  --font-body: 'IBM Plex Sans';
+  --font-mono: 'Space Mono';
+}
+
+:root,
+[data-theme='light'] {
+  --panel: #f3e9d2;
+  --panel-raised: #fbf5e6;
+  --panel-sunken: #e8dcc0;
+  --ink: #1e1b16;
+  --ink-muted: #574e42;
+  --rule: rgba(30, 27, 22, 0.18);
+  --wood: #6b4226;
+  --wood-grain: #573420;
+  --orange: #a8421a;      /* text-safe on the cream panel (4.9:1+) */
+  --orange-cap: #e2672b;  /* decorative fills */
+  --teal: #1f6f66;
+  --mustard: #d9a520;
+  --led-off: #c9bba0;
+  --led-on: #e2672b;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 0 rgba(30, 27, 22, 0.08),
+    0 10px 24px -12px rgba(30, 27, 22, 0.35);
+  --focus: #1f6f66;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --panel: #15130f;
+  --panel-raised: #1f1c17;
+  --panel-sunken: #0e0d0a;
+  --ink: #ede3cc;
+  --ink-muted: #b3a78e;
+  --rule: rgba(237, 227, 204, 0.14);
+  --wood: #4a2c18;
+  --wood-grain: #3a2212;
+  --orange: #f07a3e;
+  --orange-cap: #f07a3e;
+  --teal: #4db6a9;
+  --mustard: #e8b730;
+  --led-off: #3a342b;
+  --led-on: #ff8a4c;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 28px -14px rgba(0, 0, 0, 0.8);
+  --focus: #4db6a9;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #283618;
-    --font-color: #171B0D;
-    --primary-dark: #375C8A;
-    --primary-light: #BDD4EF;
-    --secondary-dark: #DDA15E;
-    --secondary-light: #F7F8F2;
+  :root:not([data-theme='light']) {
+    --panel: #15130f;
+    --panel-raised: #1f1c17;
+    --panel-sunken: #0e0d0a;
+    --ink: #ede3cc;
+    --ink-muted: #b3a78e;
+    --rule: rgba(237, 227, 204, 0.14);
+    --wood: #4a2c18;
+    --wood-grain: #3a2212;
+    --orange: #f07a3e;
+    --orange-cap: #f07a3e;
+    --teal: #4db6a9;
+    --mustard: #e8b730;
+    --led-off: #3a342b;
+    --led-on: #ff8a4c;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 28px -14px rgba(0, 0, 0, 0.8);
+    --focus: #4db6a9;
+    color-scheme: dark;
   }
 }
 
@@ -28,83 +81,73 @@
   margin: 0;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: scroll;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: var(--font-color);
-  font-family: var(--font-lato);
-  background: var(--secondary-light);
   min-height: 100vh;
+  color: var(--ink);
+  background: var(--panel);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-#__next {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  height: 100vh;
+h1,
+h2,
+h3 {
+  font-family: var(--font-label), 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 p {
-  margin-bottom: 1rem;
-  font-family: var(--font-lato);
-  font-size: clamp(1rem, 2.5vw, 1.25rem); 
-  line-height: 2.0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 0.85rem;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
-  font-size: clamp(1rem, 2.5vw, 3rem);
 }
 
-h1 {
-  margin: 0.5rem;
-  font-size: clamp(2rem, 4vw, 4rem);
-  font-family: var(--font-space);
-}
-
-h2 {
-  margin: 0 0 1.5rem 0;
-  font-size: clamp(1.5rem, 2.5vw, 4rem);
-  font-family: var(--font-space);
-}
-
-ul {
-  list-style-type: none;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-li {
-  margin: 1rem;
-  font-family: var(--font-lato);
-  font-size: clamp(1.5rem, 0.8846rem + 0.4923vw, 1.5rem);
-}
-
-@media (min-width: 600px) {
-  li {
-    margin: 2rem;
-  }
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 iframe {
-  aspect-ratio: 16 / 9;
-  height: 100%; 
-  width: 100%;
-}
-
-span {
   display: block;
-  margin: 0 0 1rem .5rem;
-  font-family: var(--font-lato);
-  font-size: clamp(1rem, 3vw, 2rem); 
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--mustard);
+  color: #1e1b16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

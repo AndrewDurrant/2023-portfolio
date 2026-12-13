@@ -1,0 +1,193 @@
+.viewer {
+  margin-top: 1.5rem;
+}
+
+/* The display: a dark bezel with a fixed shape, so every shot is the same size. */
+.bezel {
+  position: relative;
+  overflow: hidden;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: #0f0e0b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 0 3px var(--ink), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.screen {
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1915;
+  animation: fade-in 180ms ease-out;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Desktop shots are all about 1.89:1. */
+.desktop .bezel {
+  aspect-ratio: 1.89 / 1;
+}
+
+/* Phone shots are about 0.46:1, in a slimmer, rounder frame. */
+.phone {
+  width: min(100%, 17rem);
+  margin-inline: auto;
+}
+
+/* Beside the desktop viewer, the phone fills its column so the heights match. */
+@media (min-width: 900px) {
+  .phone {
+    width: 100%;
+  }
+
+  .phone .readout {
+    font-size: 0.7rem;
+  }
+
+  .phone .step {
+    min-width: 2rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+.phone .bezel {
+  aspect-ratio: 0.46 / 1;
+  padding: 0.75rem 0.5rem;
+  border-radius: 28px;
+}
+
+.phone .screen {
+  border-radius: 18px;
+}
+
+/* Full-page captures: a 16:10 screen you scroll inside. */
+.page .bezel {
+  aspect-ratio: 16 / 10;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-muted) transparent;
+}
+
+.page .screen {
+  height: auto;
+  min-height: 100%;
+}
+
+.page .screen img {
+  height: auto;
+  object-fit: initial;
+}
+
+.page .narrow {
+  display: grid;
+  place-items: start center;
+}
+
+.page .narrow img {
+  width: min(100%, 22rem);
+}
+
+/* Caption and counter under the screen, like a patch-name readout. */
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.caption {
+  color: var(--ink);
+}
+
+.counter {
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.steps,
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Sequencer step buttons. */
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 2.4rem;
+  min-height: 2.25rem;
+  justify-content: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: 0 2px 0 var(--rule);
+  color: var(--ink);
+  font-family: var(--font-label), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step:hover {
+    background: var(--panel-sunken);
+  }
+}
+
+.step:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--rule);
+}
+
+.led {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--led-off);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.step[aria-pressed='true'] .led {
+  background: var(--led-on);
+  box-shadow: 0 0 5px 1px var(--led-on);
+}
+
+.phone .controls {
+  justify-content: center;
+}
+
+.phone .transport {
+  display: none;
+}

@@ -1,25 +1,17 @@
 import Link from 'next/link';
-import Image from 'next/image'
+import Image from 'next/image';
 
 import styles from '@/styles/Title.module.css';
-import portfolioPicture from './/../assets/brickwall-image.jpg';
+import portrait from '../assets/brickwall-image.jpg';
 
 export default function Title() {
   return (
-    <> 
-      <div className={styles.title}>
-        <Image
-          src={portfolioPicture}
-          alt='Image of Portfolio creator'
-          width={100}
-          height={100}
-          className={styles.authorImage}
-        />
-      <div>
-        <h1>Andrew Durrant</h1>
-        <span>Software Engineer</span>
-      </div>
-    </div>
-    </>
+    <Link href="/" className={styles.brand}>
+      <Image src={portrait} alt="" width={64} height={64} className={styles.portrait} priority />
+      <span className={styles.nameplate}>
+        <span className={styles.name}>Andrew Durrant</span>
+        <span className={styles.model}>Product Engineer</span>
+      </span>
+    </Link>
   );
 }
