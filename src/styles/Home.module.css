@@ -244,3 +244,9 @@ p + .points {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+
+/* Outbound links under a project's notes, set apart from the list above. */
+.links {
+  margin: 1.25rem 0;
+  font-weight: 600;
+}

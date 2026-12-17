@@ -5,6 +5,7 @@ import styles from '@/styles/Navigation.module.css';
 const LINKS = [
   { href: '/', label: 'About' },
   { href: '/experience', label: 'Experience' },
+  { href: '/projects', label: 'Projects' },
   { href: '/contact', label: 'Contact' },
 ];
 
