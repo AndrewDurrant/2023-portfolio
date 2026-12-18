@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Image from 'next/image';
 import ScreenViewer, { type Shot } from '@/components/screenViewer';
 
 import styles from '@/styles/Home.module.css';
@@ -19,7 +18,6 @@ import avybeLandingPage from '../assets/avybe-landing-page.jpg';
 import avybeLandingPageTwo from '../assets/avybe-landing-page-two.jpg';
 import avybeCollage from '../assets/avybe-collage.webp';
 import creatorDashboard from '../assets/creator-dashboard.jpg';
-import pennyThoughts from '../assets/penny-thoughts.jpg';
 
 
 const AIRIN_DESKTOP: Shot[] = [
@@ -165,30 +163,6 @@ export default function Experience() {
             allowFullScreen
           />
           <p className={styles.stack}>React · React Native · Next.js · Django · Python · AWS</p>
-        </section>
-
-        <section className={styles.module}>
-          <div className={styles.moduleHead}>
-            <h2>
-              Thinkful
-              <span className={styles.meta}>Full Stack Apprentice · Jan to Aug 2020</span>
-            </h2>
-          </div>
-          <p>
-            Full-time apprenticeship building and testing full-stack JavaScript apps, with daily pair
-            programming and mentorship from a senior engineer.
-          </p>
-          <div className={styles.screens}>
-            <figure className={styles.screen}>
-              <Image
-                src={pennyThoughts}
-                alt="Penny Thoughts app landing page"
-                sizes="(min-width: 900px) 22rem, 90vw"
-              />
-              <figcaption>Penny Thoughts, a cohort project</figcaption>
-            </figure>
-          </div>
-          <p className={styles.stack}>JavaScript · React · Node · Express · PostgreSQL · Mocha · Jest</p>
         </section>
       </div>
     </>
