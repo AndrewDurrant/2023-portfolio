@@ -6,9 +6,18 @@ import hardwireSound from '../assets/hardwire-sound.jpg';
 import hardwireLearn from '../assets/hardwire-learn.jpg';
 import hardwireCode from '../assets/hardwire-code.jpg';
 import hardwireResults from '../assets/hardwire-results.jpg';
+import heirloomPanel from '../assets/heirloom-panel.jpg';
+import heirloomDrag from '../assets/heirloom-drag.jpg';
+import heirloomLibrary from '../assets/heirloom-library.jpg';
 
 const HARDWIRE_URL = 'https://andrewdurrant.github.io/hardwire/';
 const HARDWIRE_REPO = 'https://github.com/AndrewDurrant/hardwire';
+
+const HEIRLOOM: Shot[] = [
+  { src: heirloomPanel, caption: 'A patch: S/H to cutoff, LFO to pulse width' },
+  { src: heirloomDrag, caption: 'Carrying a cable lights the jacks that accept it' },
+  { src: heirloomLibrary, caption: 'The patch library: tags, notes, import and export' },
+];
 
 const HARDWIRE: Shot[] = [
   { src: hardwireSound, caption: 'Practice with the sound panel open' },
@@ -24,7 +33,7 @@ export default function Projects() {
         <title>Projects · Andrew Durrant</title>
         <meta
           name="description"
-          content="Things Andrew Durrant builds for himself, including Hardwire, a touch-typing trainer with Web Audio sound that works offline."
+          content="Things Andrew Durrant builds for himself: Heirloom, a playable patch notebook for the Moog Grandmother, and Hardwire, a touch-typing trainer with Web Audio sound."
         />
       </Head>
 
@@ -34,6 +43,51 @@ export default function Projects() {
       </section>
 
       <div className={styles.rack}>
+        <section className={`${styles.module} ${styles.wide}`}>
+          <div className={styles.moduleHead}>
+            <h2>
+              Heirloom
+              <span className={styles.meta}>Synth and patch notebook · In progress</span>
+            </h2>
+          </div>
+          <p>
+            A patch notebook for the Moog Grandmother that you can play. I wanted to try patch
+            ideas anywhere and then recreate them on the real instrument, so the panel matches the
+            hardware exactly: every jack, knob, switch and normal on the front and rear. The sound
+            only has to be close enough that a patch&apos;s idea comes through. It&apos;s an
+            unofficial project, not affiliated with Moog Music.
+          </p>
+          <ul className={styles.points}>
+            <li>
+              Drag-to-patch cables, one plug per jack as on the hardware. While you carry a cable,
+              the jacks that can take it light up and the rest dim.
+            </li>
+            <li>
+              The whole voice runs in a single AudioWorklet: PolyBLEP oscillators, a ladder filter,
+              ADSR, glide, an LFO with sample and hold, and a spring reverb. The DSP is plain
+              TypeScript, so the same code runs in the browser and in offline test renders.
+            </li>
+            <li>
+              Play it from the on-screen keyboard, a computer keyboard or a MIDI controller, with
+              the arpeggiator and sequencer from the hardware.
+            </li>
+            <li>
+              Patches save to a local library with tags and notes, and export and import as JSON.
+              No account and no server. It installs as an offline app on the iPad.
+            </li>
+            <li>
+              About 340 unit tests, including DSP checks such as pitch within a cent and filter
+              self-oscillation, plus 22 Playwright end-to-end tests.
+            </li>
+          </ul>
+          <p className={styles.links}>Public beta coming soon.</p>
+          <ScreenViewer shots={HEIRLOOM} company="Heirloom" label="Heirloom screenshots" />
+          <p className={styles.stack}>
+            Vue 3 · TypeScript · Pinia · Web Audio API · AudioWorklet · Web MIDI · IndexedDB · Vite ·
+            Vitest · Playwright · PWA
+          </p>
+        </section>
+
         <section className={`${styles.module} ${styles.wide}`}>
           <div className={styles.moduleHead}>
             <h2>
