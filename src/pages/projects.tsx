@@ -51,8 +51,8 @@ export default function Projects() {
             <li>
               Sound designed with the Web Audio API: three key-sound styles, a click track
               scheduled on the audio clock, and pink, brown or binaural background noise with
-              slow, analog-style drift. Keys and background run on separate buses, so typing never
-              dips the noise.
+              slow, analog-style drift. Keys and background run on separate signal paths, each
+              with its own filtering and level.
             </li>
             <li>
               An event-driven typing engine. A Pinia store announces each keystroke; sound and
